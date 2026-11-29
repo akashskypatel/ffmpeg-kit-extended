@@ -1,5 +1,5 @@
 name: ffmpeg_kit_extended_flutter
-description: A comprehensive Flutter plugin for executing FFmpeg, FFprobe, and FFplay commands using FFmpeg 9.0.2 API. Supports Android, iOS, macOS, Linux, Windows, and WebAssembly web builds.
+description: A comprehensive Flutter plugin for executing FFmpeg, FFprobe, and FFplay commands using FFmpeg 9.0.3 API. Supports Android, iOS, macOS, Linux, Windows, and WebAssembly web builds.
 repository: https://github.com/akashskypatel/ffmpeg-kit-extended
 issue_tracker: https://github.com/akashskypatel/ffmpeg-kit-extended/issues
 homepage: https://github.com/akashskypatel/ffmpeg-kit-extended

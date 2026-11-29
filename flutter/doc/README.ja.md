@@ -12,7 +12,7 @@
 
 [英語](../README.md) | [Español](README.es.md) | [简体中文](README.zh-CN.md) | [हिन्दी](README.hi.md) | [العربية](README.ar.md) | [Français](README.fr.md) | [Português (Brasil)](README.pt-BR.md) | **日本語**
 
-`ffmpeg-kit-extended` は、`Android`、`iOS`、`macOS`、`Linux`、`Windows` 上で `FFmpeg`、`FFprobe`、`FFplay` の `9.0.2 API` コマンドを実行するための包括的な Flutter プラグインです。Dart の `FFI` を使用してネイティブ FFmpeg ライブラリと直接連携し、高い性能、柔軟性、完全な動画再生機能を提供します。
+`ffmpeg-kit-extended` は、`Android`、`iOS`、`macOS`、`Linux`、`Windows` 上で `FFmpeg`、`FFprobe`、`FFplay` の `9.0.3 API` コマンドを実行するための包括的な Flutter プラグインです。Dart の `FFI` を使用してネイティブ FFmpeg ライブラリと直接連携し、高い性能、柔軟性、完全な動画再生機能を提供します。
 Web ビルドでは Flutter WebAssembly を使用し、同じ公開 API を提供します。ネイティブプラットフォームでは Dart FFI を使用します。
 
 このプロジェクトが役に立ち、アプリで使用している場合は、[ffmpeg-kit-builders](https://github.com/akashskypatel/ffmpeg-kit-builders) と [ffmpeg-kit-extended](https://github.com/akashskypatel/ffmpeg-kit-extended) に ⭐ を、[pub.dev](https://pub.dev/packages/ffmpeg_kit_extended_flutter) に 👍 をお願いします。大きな励みになります 🙏! コーディングを楽しんでください 🚀!
@@ -25,7 +25,7 @@ Web ビルドでは Flutter WebAssembly を使用し、同じ公開 API を提�
   - **iOS と macOS**：`CVPixelBuffer` と Metal 連携による高性能な動画再生を提供します。
   - **Linux**：フレームコールバックを使用する Flutter ピクセルバッファテクスチャを使用します。
 - **Web (Wasm)**：ビルドフック中に対応する wasm32 バンドルをダウンロードし、統合 Flutter surface API で FFplay の RGBA フレームを描画します。`flutter build web --wasm` を使用します。
-- **`FFmpeg`、`FFprobe`、`FFplay`**：メディア処理、情報取得、音声/動画再生のための [最新 `9.0.2 API`](https://www.ffmpeg.org/download.html) をサポートします。
+- **`FFmpeg`、`FFprobe`、`FFplay`**：メディア処理、情報取得、音声/動画再生のための [最新 `9.0.3 API`](https://www.ffmpeg.org/download.html) をサポートします。
 - **動画再生**：統一されたサーフェス API による完全なマルチプラットフォーム動画再生。
 - **リアルタイムストリーミング**：ライブ再生の監視に使える再生位置ストリームと動画サイズストリーム。
 - **Dart FFI**：最適な性能を得るための直接的なネイティブバインディング。
@@ -432,7 +432,7 @@ print('一時停止中: ${session.isPaused()}');
 
 ### バンドルサイズ
 
-表は `libffmpegkit` バイナリの非圧縮サイズを10進MBで示します。各範囲は v0.11.2 リリースアセットにおける LGPL の測定最小値と GPL の測定最大値を示します。
+表は `libffmpegkit` バイナリの非圧縮サイズを10進MBで示します。各範囲は v0.11.3 リリースアセットにおける LGPL の測定最小値と GPL の測定最大値を示します。
 
 | バンドル種別 | Android (MB) | iOS (MB) | macOS (MB) | Linux (MB) | Windows (MB) |
 |-------------|--------------|----------|------------|------------|--------------|

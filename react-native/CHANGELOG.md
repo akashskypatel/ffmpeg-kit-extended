@@ -6,7 +6,7 @@
 
 ## Version 1.0.2
 
-- Fix FFmpeg version in docs to 9.0.2
+- Fix FFmpeg version in docs to 9.0.3
 
 ## Version 1.0.0
 

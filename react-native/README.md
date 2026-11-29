@@ -8,7 +8,7 @@
 
 # React Native FFmpegKit Extended bindings
 
-This package provides React Native bindings for ffmpeg-kit-extended: a comprehensive React Native plugin for executing FFmpeg, FFprobe, and FFplay 9.0.2 API commands on Android, iOS, macOS, tvOS, Windows, and React Native Web.
+This package provides React Native bindings for ffmpeg-kit-extended: a comprehensive React Native plugin for executing FFmpeg, FFprobe, and FFplay 9.0.3 API commands on Android, iOS, macOS, tvOS, Windows, and React Native Web.
 
 ## Requirements
 
@@ -25,7 +25,7 @@ Native targets use a Turbo Native Module and require React Native's New Architec
     - **x86**: `x86` architecture is not supported due to its legacy status.
   - **iOS & macOS**: High-performance video playback with `CVPixelBuffer` and Metal integration.
     - **iOS**: Supports both physical `devices` and `simulators`. `x86_64` architecture is not supported due to its legacy status.
-- **`FFmpeg`, `FFprobe` & `FFplay`**: [Latest `9.0.2 API`](https://www.ffmpeg.org/download.html) support for media manipulation, information retrieval, and audio/video playback.
+- **`FFmpeg`, `FFprobe` & `FFplay`**: [Latest `9.0.3 API`](https://www.ffmpeg.org/download.html) support for media manipulation, information retrieval, and audio/video playback.
 - **Video Playback**: Complete cross-platform video playback with unified surface API.
 - **Playback Monitoring**: Live position and video-dimension queries for FFplay sessions.
 - **Asynchronous Execution**: Run long-running tasks without blocking the UI thread.
@@ -100,7 +100,7 @@ pinned streaming runtime and browser CORS/cross-origin isolation. See the
 
 ## Bundle Sizes
 
-**Note**: Values are uncompressed `libffmpegkit` binary sizes in decimal MB. Each range shows the measured LGPL minimum and GPL maximum for the v0.11.2 release assets.
+**Note**: Values are uncompressed `libffmpegkit` binary sizes in decimal MB. Each range shows the measured LGPL minimum and GPL maximum for the v0.11.3 release assets.
 
 See the bundle distribution page for the source release assets: https://github.com/akashskypatel/ffmpeg-kit-builders/releases
 
@@ -136,7 +136,7 @@ Create `ffmpeg-kit-extended.config.json` beside the consuming application's `pac
 }
 ```
 
-Supported pre-built bundle types are `debug`, `base`, `full`, `audio`, `video`, and `video_hw`. The pre-built `debug` bundle is supported on native platforms; the pre-built Web/Wasm debug artifact for FFmpegKit binary `0.11.2` is not browser-compatible. Use `base` for Web/Wasm or provide an explicit `web`/`wasm` custom override. When the configuration file is absent, the build defaults to the `base` LGPL small bundle. Native `debug` selects a debug variant and ignores `small`.
+Supported pre-built bundle types are `debug`, `base`, `full`, `audio`, `video`, and `video_hw`. The pre-built `debug` bundle is supported on native platforms; the pre-built Web/Wasm debug artifact for FFmpegKit binary `0.11.3` is not browser-compatible. Use `base` for Web/Wasm or provide an explicit `web`/`wasm` custom override. When the configuration file is absent, the build defaults to the `base` LGPL small bundle. Native `debug` selects a debug variant and ignores `small`.
 
 A platform-specific remote URL or local path overrides the pre-built bundle selection for that platform. Relative local paths are resolved from the consuming application directory:
 
