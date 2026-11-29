@@ -46,7 +46,7 @@ node scripts/verify-local-interactive-runtime.js --platform macos --app-root exa
 node scripts/verify-local-interactive-runtime.js --platform appletvos --app-root example
 ```
 
-The runtime must resolve to the locally configured FFmpegKit ABI **0.11.2**.
+The runtime must resolve to the locally configured FFmpegKit ABI **0.11.3**.
 Do not replace it with a hosted or historical native ABI.
 
 ## Build

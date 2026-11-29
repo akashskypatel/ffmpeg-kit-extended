@@ -1,5 +1,9 @@
 # FFmpegKit Extended Flutter Plugin CHANGELOG
 
+## Version 1.0.3
+
+- Fix Windows Native ABI pthread_join always returning ESRCH
+
 ## Version 1.0.2
 
 - Add material_ui dependency, remove deprecated flutter/material.dart imports

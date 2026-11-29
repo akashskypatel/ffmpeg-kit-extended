@@ -17,7 +17,7 @@ privilege boundary is the subject of the test.
 
 ## Local runtime input
 
-The example must resolve its existing local FFmpegKit ABI **0.11.2** without a
+The example must resolve its existing local FFmpegKit ABI **0.11.3** without a
 remote download:
 
 ```powershell

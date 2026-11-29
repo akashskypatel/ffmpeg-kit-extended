@@ -147,7 +147,7 @@ function quoteCommandArg(value: string): string {
 }
 
 /** ABI of the Phase 2 Web bundle that supports direct HTTP(S) input. */
-const WEB_REMOTE_ABI_VERSION = '0.11.2';
+const WEB_REMOTE_ABI_VERSION = '0.11.3';
 
 /** Returns a finite validation message, or undefined for a direct URL. */
 function validateWebRemoteUrl(raw: string): string | undefined {
