@@ -1,8 +1,12 @@
 # FFmpegKit Extended React Native Changelog
 
+## Version 1.0.3
+
+- Fix Windows Native ABI pthread_join always returning ESRCH
+
 ## Version 1.0.2
 
-- Fix FFmpeg version in docs to 9.0.2
+- Fix FFmpeg version in docs to 9.0.3
 
 ## Version 1.0.0
 

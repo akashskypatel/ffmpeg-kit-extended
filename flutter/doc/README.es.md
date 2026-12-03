@@ -13,7 +13,7 @@
 [Inglés](../README.md) | **Español** | [简体中文](README.zh-CN.md) | [हिन्दी](README.hi.md) | [العربية](README.ar.md) | [Français](README.fr.md) | [Português (Brasil)](README.pt-BR.md) | [日本語](README.ja.md)
 
 
-`ffmpeg-kit-extended` es un complemento completo de Flutter para ejecutar comandos de la `API 9.0.2` de `FFmpeg`, `FFprobe` y `FFplay` en `Android`, `iOS`, `macOS`, `Linux` y `Windows`. Usa `FFI` de Dart para interactuar directamente con las bibliotecas nativas de FFmpeg, ofreciendo alto rendimiento, flexibilidad y capacidades completas de reproducción de video.
+`ffmpeg-kit-extended` es un complemento completo de Flutter para ejecutar comandos de la `API 9.0.3` de `FFmpeg`, `FFprobe` y `FFplay` en `Android`, `iOS`, `macOS`, `Linux` y `Windows`. Usa `FFI` de Dart para interactuar directamente con las bibliotecas nativas de FFmpeg, ofreciendo alto rendimiento, flexibilidad y capacidades completas de reproducción de video.
 Las compilaciones Web usan WebAssembly de Flutter con la misma API pública; las plataformas nativas usan Dart FFI.
 
 Si te gusta el proyecto y lo usas en tu aplicación, deja una ⭐ en [ffmpeg-kit-builders](https://github.com/akashskypatel/ffmpeg-kit-builders) y [ffmpeg-kit-extended](https://github.com/akashskypatel/ffmpeg-kit-extended), y un 👍 en [pub.dev](https://pub.dev/packages/ffmpeg_kit_extended_flutter). ¡Ayuda mucho!
@@ -26,7 +26,7 @@ Si te gusta el proyecto y lo usas en tu aplicación, deja una ⭐ en [ffmpeg-kit
   - **iOS y macOS**: Reproducción de alto rendimiento con `CVPixelBuffer` e integración con Metal.
   - **Linux**: Usa texturas de búfer de píxeles de Flutter con callbacks de fotogramas.
 - **Web (Wasm)**: descarga el paquete wasm32 correspondiente durante el enlace de compilación y renderiza fotogramas RGBA de FFplay mediante la API de superficie unificada de Flutter. Usa `flutter build web --wasm`.
-- **`FFmpeg`, `FFprobe` y `FFplay`**: Compatibilidad con la [`API 9.0.2` más reciente](https://www.ffmpeg.org/download.html) para manipulación de medios, recuperación de información y reproducción de audio/video.
+- **`FFmpeg`, `FFprobe` y `FFplay`**: Compatibilidad con la [`API 9.0.3` más reciente](https://www.ffmpeg.org/download.html) para manipulación de medios, recuperación de información y reproducción de audio/video.
 - **Reproducción de video**: Reproducción multiplataforma completa con una API de superficie unificada.
 - **Transmisión en tiempo real**: Flujos de posición y dimensiones de video para monitoreo en vivo.
 - **Dart FFI**: Enlaces nativos directos para rendimiento óptimo.
@@ -434,7 +434,7 @@ print('Pausado: ${session.isPaused()}');
 
 ### Tamaños de los paquetes
 
-Las tablas muestran los tamaños de los binarios `libffmpegkit` sin comprimir en MB decimales. Cada rango representa el mínimo medido para LGPL y el máximo medido para GPL en los recursos de la versión v0.11.2.
+Las tablas muestran los tamaños de los binarios `libffmpegkit` sin comprimir en MB decimales. Cada rango representa el mínimo medido para LGPL y el máximo medido para GPL en los recursos de la versión v0.11.3.
 
 | Tipo de paquete | Android (MB) | iOS (MB) | macOS (MB) | Linux (MB) | Windows (MB) |
 |-------------|--------------|----------|------------|------------|--------------|

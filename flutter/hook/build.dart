@@ -16,7 +16,7 @@ const String _baseUrlTemplate =
     "https://github.com/akashskypatel/ffmpeg-kit-builders/releases/download";
 const _validTypes = ['debug', 'base', 'full', 'audio', 'video', 'video_hw'];
 // This version is pinned per release. Changing this version manually may cause runtime failures. DO NOT CHANGE from official pinned version.
-const String version = "0.11.2";
+const String version = "0.11.3";
 const String _extractMarkerFileName = '.extract_complete';
 const String _wasmPlatformName = 'wasm';
 const String _wasmArchitectureName = 'wasm32';

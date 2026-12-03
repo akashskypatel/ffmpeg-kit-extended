@@ -12,7 +12,7 @@ wait for the operation to settle before starting another. Download or delete
 recordings before closing the page. See the [copyable commands and Web limits](../doc/guides/advanced.md#web-remote-urls-direct-http-and-hls).
 
 Use the exact local runtime hashes and cross-origin isolation headers in the
-[Web bridge guide](../doc/web-native-bridge.md). ABI `0.11.2` is required but does
+[Web bridge guide](../doc/web-native-bridge.md). ABI `0.11.3` is required but does
 not distinguish older builds with the same ABI; verified asset hashes are also
 required. HTTPS pages require HTTPS media and the media server's CORS grant.
 RTMP, RTSP, raw sockets and DRM are unsupported. Codec support follows the
