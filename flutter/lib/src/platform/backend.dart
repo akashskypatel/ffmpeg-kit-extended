@@ -243,6 +243,24 @@ abstract interface class FFmpegKitBackend {
 
   double getFFplayVolume(SessionHandle handle);
 
+  int showFFplayListChapters(SessionHandle handle);
+
+  int showFFplayListFiles(SessionHandle handle, String? directory);
+
+  int hideFFplayList(SessionHandle handle);
+
+  int moveFFplayList(SessionHandle handle, int delta);
+
+  int chooseFFplayListItem(SessionHandle handle);
+
+  int searchFFplayList(SessionHandle handle, String text);
+
+  int tapFFplayList(SessionHandle handle, int x, int y);
+
+  bool isFFplayListVisible(SessionHandle handle);
+
+  String? getFFplayCurrentInput(SessionHandle handle);
+
   int getFFplayVideoWidth(SessionHandle handle);
 
   int getFFplayVideoHeight(SessionHandle handle);

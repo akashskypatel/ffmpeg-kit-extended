@@ -65,6 +65,15 @@ bool ffplayIsPlaying(double sessionId);
 bool ffplayIsPaused(double sessionId);
 void ffplaySetVolume(double sessionId, double volume);
 double ffplayGetVolume(double sessionId);
+void ffplayShowChapters(double sessionId);
+void ffplayShowFiles(double sessionId, const std::string &directory);
+void ffplayHideList(double sessionId);
+void ffplayMoveList(double sessionId, std::int32_t delta);
+void ffplayChooseListItem(double sessionId);
+void ffplaySearchList(double sessionId, const std::string &text);
+void ffplayTapList(double sessionId, std::int32_t x, std::int32_t y);
+bool ffplayIsListVisible(double sessionId);
+std::string ffplayGetCurrentInput(double sessionId);
 bool ffplayHasVideoStream(const std::string &path);
 
 void enableRedirection();

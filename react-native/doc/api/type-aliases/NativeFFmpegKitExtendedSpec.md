@@ -333,6 +333,42 @@ Executes a native session asynchronously with a millisecond timeout.
 
 ***
 
+### ffplayChooseListItem()
+
+> **ffplayChooseListItem**(`sessionId`): `Promise`\<`void`\>
+
+Chooses the selected row: seeks to a chapter, plays a file or lists a directory.
+
+#### Parameters
+
+##### sessionId
+
+`number`
+
+#### Returns
+
+`Promise`\<`void`\>
+
+***
+
+### ffplayGetCurrentInput()
+
+> **ffplayGetCurrentInput**(`sessionId`): `string`
+
+Returns the input name, or an empty string when unavailable.
+
+#### Parameters
+
+##### sessionId
+
+`number`
+
+#### Returns
+
+`string`
+
+***
+
 ### ffplayGetDuration()
 
 > **ffplayGetDuration**(`sessionId`): `number`
@@ -441,6 +477,42 @@ Reports whether a media path has a video stream.
 
 ***
 
+### ffplayHideList()
+
+> **ffplayHideList**(`sessionId`): `Promise`\<`void`\>
+
+Hides the list.
+
+#### Parameters
+
+##### sessionId
+
+`number`
+
+#### Returns
+
+`Promise`\<`void`\>
+
+***
+
+### ffplayIsListVisible()
+
+> **ffplayIsListVisible**(`sessionId`): `boolean`
+
+Reports whether the list is visible.
+
+#### Parameters
+
+##### sessionId
+
+`number`
+
+#### Returns
+
+`boolean`
+
+***
+
 ### ffplayIsPaused()
 
 > **ffplayIsPaused**(`sessionId`): `boolean`
@@ -477,6 +549,28 @@ Reports whether FFplay is currently playing.
 
 ***
 
+### ffplayMoveList()
+
+> **ffplayMoveList**(`sessionId`, `delta`): `Promise`\<`void`\>
+
+Moves the list selection by `delta` rows; negative values move upwards.
+
+#### Parameters
+
+##### sessionId
+
+`number`
+
+##### delta
+
+`number`
+
+#### Returns
+
+`Promise`\<`void`\>
+
+***
+
 ### ffplayPause()
 
 > **ffplayPause**(`sessionId`): `Promise`\<`void`\>
@@ -506,6 +600,28 @@ Resumes FFplay for one session.
 ##### sessionId
 
 `number`
+
+#### Returns
+
+`Promise`\<`void`\>
+
+***
+
+### ffplaySearchList()
+
+> **ffplaySearchList**(`sessionId`, `text`): `Promise`\<`void`\>
+
+Appends `text` to the list search. The list must be shown and pinned.
+
+#### Parameters
+
+##### sessionId
+
+`number`
+
+##### text
+
+`string`
 
 #### Returns
 
@@ -579,6 +695,46 @@ Sets FFplay volume as a normalized numeric value.
 
 ***
 
+### ffplayShowChapters()
+
+> **ffplayShowChapters**(`sessionId`): `Promise`\<`void`\>
+
+Shows the chapter list with the playing chapter selected; no-op without chapters.
+
+#### Parameters
+
+##### sessionId
+
+`number`
+
+#### Returns
+
+`Promise`\<`void`\>
+
+***
+
+### ffplayShowFiles()
+
+> **ffplayShowFiles**(`sessionId`, `directory`): `Promise`\<`void`\>
+
+Shows files in `directory`; an empty string uses the media directory.
+
+#### Parameters
+
+##### sessionId
+
+`number`
+
+##### directory
+
+`string`
+
+#### Returns
+
+`Promise`\<`void`\>
+
+***
+
 ### ffplayStart()
 
 > **ffplayStart**(`sessionId`): `Promise`\<`void`\>
@@ -606,6 +762,32 @@ Stops FFplay for one session.
 #### Parameters
 
 ##### sessionId
+
+`number`
+
+#### Returns
+
+`Promise`\<`void`\>
+
+***
+
+### ffplayTapList()
+
+> **ffplayTapList**(`sessionId`, `x`, `y`): `Promise`\<`void`\>
+
+Handles a tap in pixels of the rendered video frame.
+
+#### Parameters
+
+##### sessionId
+
+`number`
+
+##### x
+
+`number`
+
+##### y
 
 `number`
 

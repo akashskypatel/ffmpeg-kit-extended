@@ -341,6 +341,46 @@ double FFmpegKitExtended::ffplayGetVolume(double sessionId) noexcept {
   return invokeSynchronous<double>("ffplayGetVolume", [&] { return api::ffplayGetVolume(sessionId); });
 }
 
+void FFmpegKitExtended::ffplayShowChapters(double sessionId, Completion &&result) noexcept {
+  completeAction("ffplayShowChapters", std::move(result), [&] { api::ffplayShowChapters(sessionId); });
+}
+
+void FFmpegKitExtended::ffplayShowFiles(double sessionId, std::string directory,
+                                        Completion &&result) noexcept {
+  completeAction("ffplayShowFiles", std::move(result), [&] { api::ffplayShowFiles(sessionId, directory); });
+}
+
+void FFmpegKitExtended::ffplayHideList(double sessionId, Completion &&result) noexcept {
+  completeAction("ffplayHideList", std::move(result), [&] { api::ffplayHideList(sessionId); });
+}
+
+void FFmpegKitExtended::ffplayMoveList(double sessionId, std::int32_t delta,
+                                       Completion &&result) noexcept {
+  completeAction("ffplayMoveList", std::move(result), [&] { api::ffplayMoveList(sessionId, delta); });
+}
+
+void FFmpegKitExtended::ffplayChooseListItem(double sessionId, Completion &&result) noexcept {
+  completeAction("ffplayChooseListItem", std::move(result), [&] { api::ffplayChooseListItem(sessionId); });
+}
+
+void FFmpegKitExtended::ffplaySearchList(double sessionId, std::string text,
+                                         Completion &&result) noexcept {
+  completeAction("ffplaySearchList", std::move(result), [&] { api::ffplaySearchList(sessionId, text); });
+}
+
+void FFmpegKitExtended::ffplayTapList(double sessionId, std::int32_t x, std::int32_t y,
+                                      Completion &&result) noexcept {
+  completeAction("ffplayTapList", std::move(result), [&] { api::ffplayTapList(sessionId, x, y); });
+}
+
+bool FFmpegKitExtended::ffplayIsListVisible(double sessionId) noexcept {
+  return invokeSynchronous<bool>("ffplayIsListVisible", [&] { return api::ffplayIsListVisible(sessionId); });
+}
+
+std::string FFmpegKitExtended::ffplayGetCurrentInput(double sessionId) noexcept {
+  return invokeSynchronous<std::string>("ffplayGetCurrentInput", [&] { return api::ffplayGetCurrentInput(sessionId); });
+}
+
 bool FFmpegKitExtended::ffplayHasVideoStream(std::string path) noexcept {
   return invokeSynchronous<bool>("ffplayHasVideoStream", [&] { return api::ffplayHasVideoStream(path); });
 }

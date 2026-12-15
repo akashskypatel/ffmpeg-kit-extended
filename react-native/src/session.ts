@@ -1825,6 +1825,55 @@ export class FFplaySession extends Session {
     }
     return this.cachedVolume;
   }
+
+  /** Shows the chapter list with the playing chapter selected; no-op without chapters. */
+  async showChapters(): Promise<void> {
+    await NativeFFmpegKitExtended.ffplayShowChapters(this.sessionId);
+  }
+
+  /** Shows the files of `directory`, or of the media directory when omitted. */
+  async showFiles(directory?: string): Promise<void> {
+    await NativeFFmpegKitExtended.ffplayShowFiles(
+      this.sessionId,
+      directory ?? ''
+    );
+  }
+
+  /** Hides the list. */
+  async hideList(): Promise<void> {
+    await NativeFFmpegKitExtended.ffplayHideList(this.sessionId);
+  }
+
+  /** Moves the list selection by `delta` rows; negative values move upwards. */
+  async moveList(delta: number): Promise<void> {
+    await NativeFFmpegKitExtended.ffplayMoveList(this.sessionId, delta);
+  }
+
+  /** Chooses the selected row: seeks to a chapter, plays a file or lists a directory. */
+  async chooseListItem(): Promise<void> {
+    await NativeFFmpegKitExtended.ffplayChooseListItem(this.sessionId);
+  }
+
+  /** Appends `text` to the list search. The list must be shown and pinned. */
+  async searchList(text: string): Promise<void> {
+    await NativeFFmpegKitExtended.ffplaySearchList(this.sessionId, text);
+  }
+
+  /** Handles a tap at (`x`, `y`) in pixels of the rendered video frame. A tap on a row chooses it. */
+  async tapList(x: number, y: number): Promise<void> {
+    await NativeFFmpegKitExtended.ffplayTapList(this.sessionId, x, y);
+  }
+
+  /** Whether the list is currently visible. */
+  isListVisible(): boolean {
+    return NativeFFmpegKitExtended.ffplayIsListVisible(this.sessionId);
+  }
+
+  /** The name of the input being played, or `null` when the session has not started. */
+  getCurrentInput(): string | null {
+    const name = NativeFFmpegKitExtended.ffplayGetCurrentInput(this.sessionId);
+    return name === '' ? null : name;
+  }
 }
 
 /**

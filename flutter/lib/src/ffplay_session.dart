@@ -32,6 +32,22 @@ const _synchronousFFplayRejectedMessage =
     'blocks the calling thread for the whole playback. Use '
     'FFplayKit.executeAsync() or FFplaySession.executeAsync() instead.';
 
+/// Thrown when a native FFplay list command fails.
+class FFplayListException implements Exception {
+  const FFplayListException(this.operation, this.code);
+
+  /// The native command that failed, for example `ffplay_kit_session_list_tap`.
+  final String operation;
+
+  /// The negative AVERROR code. `AVERROR(ENOSYS)` means the bundle has no
+  /// libass, so the list cannot be shown; its value is platform specific.
+  /// `AVERROR(EAGAIN)` means too many list commands are pending; retry later.
+  final int code;
+
+  @override
+  String toString() => 'FFplayListException: $operation failed with code $code';
+}
+
 /// Session for playing media using FFplay.
 ///
 /// Provides methods to control playback (start, pause, resume, stop, seek)
@@ -727,6 +743,85 @@ class FFplaySession extends Session {
       );
       rethrow;
     }
+  }
+
+  /// Shows the chapters of the media in the list, with the chapter that is
+  /// playing selected. Does nothing when the media has no chapters.
+  ///
+  /// Throws [FFplayListException] when the native command fails. An
+  /// `AVERROR(ENOSYS)` code means this bundle has no libass.
+  void showChapters() => _listCommand(
+    'ffplay_kit_session_list_show_chapters',
+    () => ffmpegKitBackend.showFFplayListChapters(handle),
+  );
+
+  /// Shows the files of [directory], or of the media directory when omitted.
+  ///
+  /// Throws [FFplayListException] when the native command fails.
+  void showFiles([String? directory]) => _listCommand(
+    'ffplay_kit_session_list_show_files',
+    () => ffmpegKitBackend.showFFplayListFiles(handle, directory),
+  );
+
+  /// Hides the list.
+  ///
+  /// Throws [FFplayListException] when the native command fails.
+  void hideList() => _listCommand(
+    'ffplay_kit_session_list_hide',
+    () => ffmpegKitBackend.hideFFplayList(handle),
+  );
+
+  /// Moves the list selection by [delta] rows; negative values move upwards.
+  ///
+  /// Throws [FFplayListException] when the native command fails.
+  void moveList(int delta) => _listCommand(
+    'ffplay_kit_session_list_move',
+    () => ffmpegKitBackend.moveFFplayList(handle, delta),
+  );
+
+  /// Chooses the selected row: seeks to a chapter, plays a file or lists a
+  /// directory.
+  ///
+  /// Throws [FFplayListException] when the native command fails.
+  void chooseListItem() => _listCommand(
+    'ffplay_kit_session_list_choose',
+    () => ffmpegKitBackend.chooseFFplayListItem(handle),
+  );
+
+  /// Appends [text] to the list search. The list must be shown and pinned.
+  ///
+  /// Throws [FFplayListException] when the native command fails.
+  void searchList(String text) => _listCommand(
+    'ffplay_kit_session_list_search',
+    () => ffmpegKitBackend.searchFFplayList(handle, text),
+  );
+
+  /// Handles a tap at ([x], [y]), in pixels of the rendered video frame. A tap
+  /// on a row chooses it.
+  ///
+  /// Throws [FFplayListException] when the native command fails.
+  void tapList(int x, int y) => _listCommand(
+    'ffplay_kit_session_list_tap',
+    () => ffmpegKitBackend.tapFFplayList(handle, x, y),
+  );
+
+  /// Whether the list is currently visible.
+  bool isListVisible() {
+    FFmpegKitExtended.requireInitialized();
+    return ffmpegKitBackend.isFFplayListVisible(handle);
+  }
+
+  /// The name of the input being played, or `null` when the session has not
+  /// started. The name changes when the list replaces the input.
+  String? getCurrentInput() {
+    FFmpegKitExtended.requireInitialized();
+    return ffmpegKitBackend.getFFplayCurrentInput(handle);
+  }
+
+  void _listCommand(String operation, int Function() command) {
+    FFmpegKitExtended.requireInitialized();
+    final result = command();
+    if (result < 0) throw FFplayListException(operation, result);
   }
 
   /// Returns `true` if the media is currently playing.

@@ -987,6 +987,87 @@ export class WebFFmpegKitBackend implements FFmpegKitBackend {
       numberResult(this.call('ffplay_kit_session_get_volume')(p))
     );
   }
+  ffplayShowChapters(sessionId: number): void {
+    this.checkListResult(
+      'ffplay_kit_session_list_show_chapters',
+      this.withSession(sessionId, (p) =>
+        this.call('ffplay_kit_session_list_show_chapters')(p)
+      )
+    );
+  }
+  ffplayShowFiles(sessionId: number, directory: string): void {
+    this.checkListResult(
+      'ffplay_kit_session_list_show_files',
+      this.withSession(sessionId, (p) =>
+        directory === ''
+          ? this.call('ffplay_kit_session_list_show_files')(p, 0)
+          : this.withString(directory, (d) =>
+              this.call('ffplay_kit_session_list_show_files')(p, d)
+            )
+      )
+    );
+  }
+  ffplayHideList(sessionId: number): void {
+    this.checkListResult(
+      'ffplay_kit_session_list_hide',
+      this.withSession(sessionId, (p) => this.call('ffplay_kit_session_list_hide')(p))
+    );
+  }
+  ffplayMoveList(sessionId: number, delta: number): void {
+    this.checkListResult(
+      'ffplay_kit_session_list_move',
+      this.withSession(sessionId, (p) =>
+        this.call('ffplay_kit_session_list_move')(p, delta)
+      )
+    );
+  }
+  ffplayChooseListItem(sessionId: number): void {
+    this.checkListResult(
+      'ffplay_kit_session_list_choose',
+      this.withSession(sessionId, (p) => this.call('ffplay_kit_session_list_choose')(p))
+    );
+  }
+  ffplaySearchList(sessionId: number, text: string): void {
+    this.checkListResult(
+      'ffplay_kit_session_list_search',
+      this.withSession(sessionId, (p) =>
+        this.withString(text, (t) => this.call('ffplay_kit_session_list_search')(p, t))
+      )
+    );
+  }
+  ffplayTapList(sessionId: number, x: number, y: number): void {
+    this.checkListResult(
+      'ffplay_kit_session_list_tap',
+      this.withSession(sessionId, (p) =>
+        this.call('ffplay_kit_session_list_tap')(p, x, y)
+      )
+    );
+  }
+  ffplayIsListVisible(sessionId: number): boolean {
+    return this.withSession(sessionId, (p) =>
+      numberResult(this.call('ffplay_kit_session_list_is_visible')(p)) === 1
+    );
+  }
+  ffplayGetCurrentInput(sessionId: number): string {
+    // Fixed buffer, as in the native wrapper: a longer name is truncated.
+    const size = 4096;
+    return this.withSession(sessionId, (p) => {
+      const module = this.module();
+      const buffer = module._malloc(size);
+      try {
+        const length = numberResult(
+          this.call('ffplay_kit_session_get_current_input')(p, buffer, size)
+        );
+        return length < 0 ? '' : module.UTF8ToString(buffer);
+      } finally {
+        module._free(buffer);
+      }
+    });
+  }
+  private checkListResult(name: string, value: unknown): void {
+    const result = numberResult(value);
+    if (result < 0) throw new Error(`${name} failed with code ${result}`);
+  }
   ffplayHasVideoStream(path: string): boolean {
     // The C probe opens input without the Web HTTP AVIO, so network schemes
     // are rejected here instead of reporting a misleading result.

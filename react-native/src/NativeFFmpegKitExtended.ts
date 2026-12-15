@@ -116,6 +116,15 @@ export interface Spec extends TurboModule {
   ffplayIsPaused(sessionId: Double): boolean;
   ffplaySetVolume(sessionId: Double, volume: Double): Promise<void>;
   ffplayGetVolume(sessionId: Double): Double;
+  ffplayShowChapters(sessionId: Double): Promise<void>;
+  ffplayShowFiles(sessionId: Double, directory: string): Promise<void>;
+  ffplayHideList(sessionId: Double): Promise<void>;
+  ffplayMoveList(sessionId: Double, delta: Int32): Promise<void>;
+  ffplayChooseListItem(sessionId: Double): Promise<void>;
+  ffplaySearchList(sessionId: Double, text: string): Promise<void>;
+  ffplayTapList(sessionId: Double, x: Int32, y: Int32): Promise<void>;
+  ffplayIsListVisible(sessionId: Double): boolean;
+  ffplayGetCurrentInput(sessionId: Double): string;
   ffplayHasVideoStream(path: string): boolean;
 
   /** Process-wide runtime configuration. */
@@ -262,6 +271,24 @@ export type NativeFFmpegKitExtendedSpec = {
   ffplaySetVolume(sessionId: number, volume: number): Promise<void>;
   /** Returns the current FFplay volume. */
   ffplayGetVolume(sessionId: number): number;
+  /** Shows the chapter list with the playing chapter selected; no-op without chapters. */
+  ffplayShowChapters(sessionId: number): Promise<void>;
+  /** Shows files in `directory`; an empty string uses the media directory. */
+  ffplayShowFiles(sessionId: number, directory: string): Promise<void>;
+  /** Hides the list. */
+  ffplayHideList(sessionId: number): Promise<void>;
+  /** Moves the list selection by `delta` rows; negative values move upwards. */
+  ffplayMoveList(sessionId: number, delta: number): Promise<void>;
+  /** Chooses the selected row: seeks to a chapter, plays a file or lists a directory. */
+  ffplayChooseListItem(sessionId: number): Promise<void>;
+  /** Appends `text` to the list search. The list must be shown and pinned. */
+  ffplaySearchList(sessionId: number, text: string): Promise<void>;
+  /** Handles a tap in pixels of the rendered video frame. */
+  ffplayTapList(sessionId: number, x: number, y: number): Promise<void>;
+  /** Reports whether the list is visible. */
+  ffplayIsListVisible(sessionId: number): boolean;
+  /** Returns the input name, or an empty string when unavailable. */
+  ffplayGetCurrentInput(sessionId: number): string;
   /** Reports whether a media path has a video stream. */
   ffplayHasVideoStream(path: string): boolean;
 

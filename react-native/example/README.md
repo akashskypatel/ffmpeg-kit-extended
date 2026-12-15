@@ -3,9 +3,8 @@
 This is the runnable Android/iOS/Apple tvOS/macOS/Windows example application for `ffmpeg-kit-extended`.
 Its UI and scenarios are based on `flutter/example/lib/main.dart`.
 
-For the local interactive test contract and evidence requirements, see
-[`../../docs/interactive-testing.md`](../../docs/interactive-testing.md) and
-[`../TEST.md`](../TEST.md). The platform agent guides are
+The local interactive test contract and evidence requirements are maintained
+locally by the maintainers. The platform agent guides are
 [`.maestro/`](.maestro/),
 [the Windows Android MCP guide](interactive-tests/android/mcp-android-emulator.md),
 [`interactive-tests/appium/`](interactive-tests/appium/), and
@@ -116,6 +115,8 @@ From the repository root on Windows:
 ```
 
 The Windows host uses an isolated React Native for Windows runtime while loading the same `App.tsx` and `src/ExampleApp.tsx` used by the other platforms. `src/ExamplePlatform.windows.ts` delegates temporary-directory filesystem operations and native file picking to the example host. The build stages the default FFmpegKit Extended Windows runtime DLLs beside the executable.
+
+The example is a packaged (MSIX) app: `Directory.Build.props` sets `WindowsAppSdkBootstrapInitialize=false` because the package manifest supplies the Windows App SDK framework. Launch it through `./launch.sh windows` or the registered package (`shell:AppsFolder\<PackageFamilyName>!App`), not by running `windows\x64\Debug\FFmpegKitExtendedExample.exe` directly: without package identity the WinUI classes are not registered and the app exits at startup with `0xC0000409`. `launch.sh windows` registers the development package, which needs Windows Developer Mode; enable it in Settings or run the script from an elevated shell.
 
 ## Difference from the Flutter example
 

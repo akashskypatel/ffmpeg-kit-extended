@@ -1278,7 +1278,7 @@ void main() async {
 
       expect(log.sessionId, 1);
       expect(log.level, 32);
-      expect(log.message, "Test message");
+      expect(log.message, "Test message\n");
       expect(log.logLevel, LogLevel.info);
 
       if (kDebugMode) print(log.toString());
