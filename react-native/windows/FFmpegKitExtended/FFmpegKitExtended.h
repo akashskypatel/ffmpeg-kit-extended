@@ -167,6 +167,37 @@ struct FFmpegKitExtended {
   REACT_SYNC_METHOD(ffplayGetVolume)
   double ffplayGetVolume(double sessionId) noexcept;
 
+  REACT_METHOD(ffplayShowChapters)
+  void ffplayShowChapters(double sessionId, Completion &&result) noexcept;
+
+  REACT_METHOD(ffplayShowFiles)
+  void ffplayShowFiles(double sessionId, std::string directory,
+                       Completion &&result) noexcept;
+
+  REACT_METHOD(ffplayHideList)
+  void ffplayHideList(double sessionId, Completion &&result) noexcept;
+
+  REACT_METHOD(ffplayMoveList)
+  void ffplayMoveList(double sessionId, std::int32_t delta,
+                      Completion &&result) noexcept;
+
+  REACT_METHOD(ffplayChooseListItem)
+  void ffplayChooseListItem(double sessionId, Completion &&result) noexcept;
+
+  REACT_METHOD(ffplaySearchList)
+  void ffplaySearchList(double sessionId, std::string text,
+                        Completion &&result) noexcept;
+
+  REACT_METHOD(ffplayTapList)
+  void ffplayTapList(double sessionId, std::int32_t x, std::int32_t y,
+                     Completion &&result) noexcept;
+
+  REACT_SYNC_METHOD(ffplayIsListVisible)
+  bool ffplayIsListVisible(double sessionId) noexcept;
+
+  REACT_SYNC_METHOD(ffplayGetCurrentInput)
+  std::string ffplayGetCurrentInput(double sessionId) noexcept;
+
   REACT_SYNC_METHOD(ffplayHasVideoStream)
   bool ffplayHasVideoStream(std::string path) noexcept;
 

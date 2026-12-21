@@ -347,6 +347,73 @@ final class WebFFmpegKitBackend implements FFmpegKitBackend {
       bindings.ffplay_kit_session_get_volume(_pointer(handle));
 
   @override
+  int showFFplayListChapters(SessionHandle handle) =>
+      bindings.ffplay_kit_session_list_show_chapters(_pointer(handle));
+
+  @override
+  int showFFplayListFiles(SessionHandle handle, String? directory) {
+    if (directory == null) {
+      return bindings.ffplay_kit_session_list_show_files(
+        _pointer(handle),
+        const bindings.Pointer<bindings.Char>.fromAddress(0),
+      );
+    }
+    return wasmMemory.withUtf8(
+      directory,
+      (pointer) => bindings.ffplay_kit_session_list_show_files(
+        _pointer(handle),
+        pointer,
+      ),
+    );
+  }
+
+  @override
+  int hideFFplayList(SessionHandle handle) =>
+      bindings.ffplay_kit_session_list_hide(_pointer(handle));
+
+  @override
+  int moveFFplayList(SessionHandle handle, int delta) =>
+      bindings.ffplay_kit_session_list_move(_pointer(handle), delta);
+
+  @override
+  int chooseFFplayListItem(SessionHandle handle) =>
+      bindings.ffplay_kit_session_list_choose(_pointer(handle));
+
+  @override
+  int searchFFplayList(SessionHandle handle, String text) =>
+      wasmMemory.withUtf8(
+        text,
+        (pointer) =>
+            bindings.ffplay_kit_session_list_search(_pointer(handle), pointer),
+      );
+
+  @override
+  int tapFFplayList(SessionHandle handle, int x, int y) =>
+      bindings.ffplay_kit_session_list_tap(_pointer(handle), x, y);
+
+  @override
+  bool isFFplayListVisible(SessionHandle handle) =>
+      bindings.ffplay_kit_session_list_is_visible(_pointer(handle)) == 1;
+
+  // Fixed buffer: a longer input name is truncated by the native snprintf.
+  static const int _currentInputBufferSize = 4096;
+
+  @override
+  String? getFFplayCurrentInput(SessionHandle handle) {
+    final buffer = wasmMemory.allocate<bindings.Char>(_currentInputBufferSize);
+    try {
+      final length = bindings.ffplay_kit_session_get_current_input(
+        _pointer(handle),
+        buffer,
+        _currentInputBufferSize,
+      );
+      return length < 0 ? null : buffer.toDartString();
+    } finally {
+      wasmMemory.free(buffer);
+    }
+  }
+
+  @override
   int getFFplayVideoWidth(SessionHandle handle) =>
       bindings.ffplay_kit_session_get_video_width(_pointer(handle));
 

@@ -13,6 +13,8 @@ const asyncNativeMethods = new Set([
   'uninstallLogBridge', 'releaseSessionHandle', 'abandonCreatedSession',
   'ffplayStart', 'ffplayPause', 'ffplayResume', 'ffplayStop',
   'ffplaySeek', 'ffplaySetPosition', 'ffplaySetVolume',
+  'ffplayShowChapters', 'ffplayShowFiles', 'ffplayHideList', 'ffplayMoveList',
+  'ffplayChooseListItem', 'ffplaySearchList', 'ffplayTapList',
   'enableRedirection', 'disableRedirection', 'setLogLevel',
   'setFontDirectory', 'setEnvironmentVariable', 'ignoreSignal',
   'setAudioOutputDevice', 'setSessionHistorySize', 'clearSessions',

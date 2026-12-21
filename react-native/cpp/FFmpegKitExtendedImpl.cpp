@@ -251,6 +251,43 @@ FFmpegKitExtendedImpl::Completion FFmpegKitExtendedImpl::ffplaySetVolume(
                         [&] { api::ffplaySetVolume(sessionId, volume); });
 }
 double FFmpegKitExtendedImpl::ffplayGetVolume(jsi::Runtime &, double sessionId) { return api::ffplayGetVolume(sessionId); }
+FFmpegKitExtendedImpl::Completion FFmpegKitExtendedImpl::ffplayShowChapters(
+    jsi::Runtime &runtime, double sessionId) {
+  return completeAction(runtime, jsInvoker_,
+                        [&] { api::ffplayShowChapters(sessionId); });
+}
+FFmpegKitExtendedImpl::Completion FFmpegKitExtendedImpl::ffplayShowFiles(
+    jsi::Runtime &runtime, double sessionId, std::string directory) {
+  return completeAction(runtime, jsInvoker_,
+                        [&] { api::ffplayShowFiles(sessionId, directory); });
+}
+FFmpegKitExtendedImpl::Completion FFmpegKitExtendedImpl::ffplayHideList(
+    jsi::Runtime &runtime, double sessionId) {
+  return completeAction(runtime, jsInvoker_,
+                        [&] { api::ffplayHideList(sessionId); });
+}
+FFmpegKitExtendedImpl::Completion FFmpegKitExtendedImpl::ffplayMoveList(
+    jsi::Runtime &runtime, double sessionId, std::int32_t delta) {
+  return completeAction(runtime, jsInvoker_,
+                        [&] { api::ffplayMoveList(sessionId, delta); });
+}
+FFmpegKitExtendedImpl::Completion FFmpegKitExtendedImpl::ffplayChooseListItem(
+    jsi::Runtime &runtime, double sessionId) {
+  return completeAction(runtime, jsInvoker_,
+                        [&] { api::ffplayChooseListItem(sessionId); });
+}
+FFmpegKitExtendedImpl::Completion FFmpegKitExtendedImpl::ffplaySearchList(
+    jsi::Runtime &runtime, double sessionId, std::string text) {
+  return completeAction(runtime, jsInvoker_,
+                        [&] { api::ffplaySearchList(sessionId, text); });
+}
+FFmpegKitExtendedImpl::Completion FFmpegKitExtendedImpl::ffplayTapList(
+    jsi::Runtime &runtime, double sessionId, std::int32_t x, std::int32_t y) {
+  return completeAction(runtime, jsInvoker_,
+                        [&] { api::ffplayTapList(sessionId, x, y); });
+}
+bool FFmpegKitExtendedImpl::ffplayIsListVisible(jsi::Runtime &, double sessionId) { return api::ffplayIsListVisible(sessionId); }
+std::string FFmpegKitExtendedImpl::ffplayGetCurrentInput(jsi::Runtime &, double sessionId) { return api::ffplayGetCurrentInput(sessionId); }
 bool FFmpegKitExtendedImpl::ffplayHasVideoStream(jsi::Runtime &, std::string path) { return api::ffplayHasVideoStream(path); }
 
 FFmpegKitExtendedImpl::Completion FFmpegKitExtendedImpl::enableRedirection(

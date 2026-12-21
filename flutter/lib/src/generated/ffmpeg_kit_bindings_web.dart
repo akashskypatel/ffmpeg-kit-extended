@@ -145,14 +145,6 @@ extension type GeneratedBindings(NativeLibrary _) implements JSObject {
   /// Debug function to verify stack alignment.
   external void _ffmpeg_kit_debug_print_stack();
 
-  /// Emits a synthetic unattributed log through the shared FFmpeg log callback.
-  ///
-  /// Test-only helper used by wrapper regression tests to verify that callbacks
-  /// routed to session `0` do not interfere with real session completion.
-  ///
-  /// @param message the message to emit
-  external void _ffmpeg_kit_test_emit_unattributed_log(Pointer<Char> message);
-
   /// Sets the log callback for the specified FFmpeg session.
   ///
   /// @param log_cb the callback to be called when a log is generated
@@ -609,6 +601,91 @@ extension type GeneratedBindings(NativeLibrary _) implements JSObject {
   /// fall back to a cached or default value.
   external double _ffplay_kit_session_get_volume(FFplaySessionHandle session);
 
+  /// Shows the chapters of the media in the FFplay session, with the chapter playing selected.
+  /// Does nothing when the media has no chapters.
+  ///
+  /// @param session the FFplay session
+  /// @return 0 when queued, or a negative AVERROR code: AVERROR(EINVAL) for an invalid session or one not yet started,
+  /// AVERROR(ENOSYS) when the build has no libass, AVERROR(EAGAIN) when too many list commands are pending.
+  /// The same applies to the other ffplay_kit_session_list_* functions.
+  external int _ffplay_kit_session_list_show_chapters(
+    FFplaySessionHandle session,
+  );
+
+  /// Shows the files of a directory in the FFplay session.
+  ///
+  /// @param session the FFplay session
+  /// @param dir a local directory or URL, or NULL for the directory of the media
+  /// @return 0 when queued, or a negative AVERROR code
+  external int _ffplay_kit_session_list_show_files(
+    FFplaySessionHandle session,
+    Pointer<Char> dir,
+  );
+
+  /// Hides the list of the FFplay session.
+  ///
+  /// @param session the FFplay session
+  /// @return 0 when queued, or a negative AVERROR code
+  external int _ffplay_kit_session_list_hide(FFplaySessionHandle session);
+
+  /// Moves the selection of the list of the FFplay session.
+  ///
+  /// @param session the FFplay session
+  /// @param delta the number of rows to move, negative upwards
+  /// @return 0 when queued, or a negative AVERROR code
+  external int _ffplay_kit_session_list_move(
+    FFplaySessionHandle session,
+    int delta,
+  );
+
+  /// Chooses the selected row of the list of the FFplay session: seeks to the chapter, plays the file or lists the
+  /// directory.
+  ///
+  /// @param session the FFplay session
+  /// @return 0 when queued, or a negative AVERROR code
+  external int _ffplay_kit_session_list_choose(FFplaySessionHandle session);
+
+  /// Appends text to the search of the list of the FFplay session. The list must be shown and pinned.
+  ///
+  /// @param session the FFplay session
+  /// @param text the text, not NULL
+  /// @return 0 when queued, or a negative AVERROR code
+  external int _ffplay_kit_session_list_search(
+    FFplaySessionHandle session,
+    Pointer<Char> text,
+  );
+
+  /// Handles a tap on the list of the FFplay session. A tap on a row chooses it.
+  ///
+  /// @param session the FFplay session
+  /// @param x the x coordinate in pixels of the rendered frame
+  /// @param y the y coordinate in pixels of the rendered frame
+  /// @return 0 when queued, or a negative AVERROR code
+  external int _ffplay_kit_session_list_tap(
+    FFplaySessionHandle session,
+    int x,
+    int y,
+  );
+
+  /// Returns whether the list of the FFplay session is visible.
+  ///
+  /// @param session the FFplay session
+  /// @return 1 if visible, 0 if not, or a negative AVERROR code for an invalid session
+  external int _ffplay_kit_session_list_is_visible(FFplaySessionHandle session);
+
+  /// Copies the name of the input the FFplay session is playing. The name changes when the list replaces the input.
+  ///
+  /// @param session the FFplay session
+  /// @param buffer the buffer to copy the name into, may be NULL when buffer_size is 0
+  /// @param buffer_size the size of buffer
+  /// @return the length of the name, as snprintf() returns it, or a negative AVERROR code for an invalid session or one
+  /// not yet started
+  external int _ffplay_kit_session_get_current_input(
+    FFplaySessionHandle session,
+    Pointer<Char> buffer,
+    int buffer_size,
+  );
+
   /// Seeks to the given position in the current FFplay session.
   ///
   /// @param seconds the position in seconds
@@ -688,14 +765,14 @@ extension type GeneratedBindings(NativeLibrary _) implements JSObject {
   /// On non-Android platforms this is a no-op.
   external void _ffplay_kit_clear_android_surface();
 
-  /// Registers a global frame-ready callback for native desktop video output
-  /// (Linux/Windows).
+  /// Registers a global frame-ready callback for native non-WebAssembly video
+  /// output (Apple, Linux, Windows, and Android).
   ///
   /// This function is a no-op on WebAssembly. WebAssembly callers must use
   /// ffplay_kit_get_frame_buffer_size() and ffplay_kit_copy_frame() instead.
   /// Must be called before ffplay_kit_session_execute() / ffplay_kit_execute().
-  /// On Android this is also a no-op; video output is delivered to the
-  /// ANativeWindow.
+  /// On Android, the wrapper-owned frame bridge consumes the callback and posts
+  /// frames to the ANativeWindow bound through the platform surface API.
   ///
   /// Dart FFI usage:
   /// ffplay_kit_register_frame_callback(Pointer.fromFunction(myCallback),
@@ -709,9 +786,10 @@ extension type GeneratedBindings(NativeLibrary _) implements JSObject {
     Pointer<Void> userdata,
   );
 
-  /// Clears the global native-desktop frame callback.
+  /// Clears the global native frame callback.
   /// Equivalent to ffplay_kit_register_frame_callback(NULL, NULL).
-  /// On WebAssembly and Android this is a no-op.
+  /// On WebAssembly registration is a no-op; on Android this also detaches the
+  /// callback used by the wrapper-owned surface bridge.
   external void _ffplay_kit_unregister_frame_callback();
 
   /// Returns the byte size required for the latest composed RGBA frame.
@@ -2043,18 +2121,6 @@ void ffmpeg_kit_debug_print_stack() {
   return result;
 }
 
-/// Emits a synthetic unattributed log through the shared FFmpeg log callback.
-///
-/// Test-only helper used by wrapper regression tests to verify that callbacks
-/// routed to session `0` do not interfere with real session completion.
-///
-/// @param message the message to emit
-void ffmpeg_kit_test_emit_unattributed_log(Pointer<Char> message) {
-  final result = GeneratedBindings.instance
-      ._ffmpeg_kit_test_emit_unattributed_log(message);
-  return result;
-}
-
 /// Sets the log callback for the specified FFmpeg session.
 ///
 /// @param log_cb the callback to be called when a log is generated
@@ -2804,6 +2870,134 @@ double ffplay_kit_session_get_volume(DartFFplaySessionHandle session) {
   return result;
 }
 
+/// Shows the chapters of the media in the FFplay session, with the chapter playing selected.
+/// Does nothing when the media has no chapters.
+///
+/// @param session the FFplay session
+/// @return 0 when queued, or a negative AVERROR code: AVERROR(EINVAL) for an invalid session or one not yet started,
+/// AVERROR(ENOSYS) when the build has no libass, AVERROR(EAGAIN) when too many list commands are pending.
+/// The same applies to the other ffplay_kit_session_list_* functions.
+int ffplay_kit_session_list_show_chapters(DartFFplaySessionHandle session) {
+  final result = GeneratedBindings.instance
+      ._ffplay_kit_session_list_show_chapters(session as Pointer<Void>);
+  return result;
+}
+
+/// Shows the files of a directory in the FFplay session.
+///
+/// @param session the FFplay session
+/// @param dir a local directory or URL, or NULL for the directory of the media
+/// @return 0 when queued, or a negative AVERROR code
+int ffplay_kit_session_list_show_files(
+  DartFFplaySessionHandle session,
+  Pointer<Char> dir,
+) {
+  final result = GeneratedBindings.instance._ffplay_kit_session_list_show_files(
+    session as Pointer<Void>,
+    dir,
+  );
+  return result;
+}
+
+/// Hides the list of the FFplay session.
+///
+/// @param session the FFplay session
+/// @return 0 when queued, or a negative AVERROR code
+int ffplay_kit_session_list_hide(DartFFplaySessionHandle session) {
+  final result = GeneratedBindings.instance._ffplay_kit_session_list_hide(
+    session as Pointer<Void>,
+  );
+  return result;
+}
+
+/// Moves the selection of the list of the FFplay session.
+///
+/// @param session the FFplay session
+/// @param delta the number of rows to move, negative upwards
+/// @return 0 when queued, or a negative AVERROR code
+int ffplay_kit_session_list_move(DartFFplaySessionHandle session, int delta) {
+  final result = GeneratedBindings.instance._ffplay_kit_session_list_move(
+    session as Pointer<Void>,
+    delta,
+  );
+  return result;
+}
+
+/// Chooses the selected row of the list of the FFplay session: seeks to the chapter, plays the file or lists the
+/// directory.
+///
+/// @param session the FFplay session
+/// @return 0 when queued, or a negative AVERROR code
+int ffplay_kit_session_list_choose(DartFFplaySessionHandle session) {
+  final result = GeneratedBindings.instance._ffplay_kit_session_list_choose(
+    session as Pointer<Void>,
+  );
+  return result;
+}
+
+/// Appends text to the search of the list of the FFplay session. The list must be shown and pinned.
+///
+/// @param session the FFplay session
+/// @param text the text, not NULL
+/// @return 0 when queued, or a negative AVERROR code
+int ffplay_kit_session_list_search(
+  DartFFplaySessionHandle session,
+  Pointer<Char> text,
+) {
+  final result = GeneratedBindings.instance._ffplay_kit_session_list_search(
+    session as Pointer<Void>,
+    text,
+  );
+  return result;
+}
+
+/// Handles a tap on the list of the FFplay session. A tap on a row chooses it.
+///
+/// @param session the FFplay session
+/// @param x the x coordinate in pixels of the rendered frame
+/// @param y the y coordinate in pixels of the rendered frame
+/// @return 0 when queued, or a negative AVERROR code
+int ffplay_kit_session_list_tap(DartFFplaySessionHandle session, int x, int y) {
+  final result = GeneratedBindings.instance._ffplay_kit_session_list_tap(
+    session as Pointer<Void>,
+    x,
+    y,
+  );
+  return result;
+}
+
+/// Returns whether the list of the FFplay session is visible.
+///
+/// @param session the FFplay session
+/// @return 1 if visible, 0 if not, or a negative AVERROR code for an invalid session
+int ffplay_kit_session_list_is_visible(DartFFplaySessionHandle session) {
+  final result = GeneratedBindings.instance._ffplay_kit_session_list_is_visible(
+    session as Pointer<Void>,
+  );
+  return result;
+}
+
+/// Copies the name of the input the FFplay session is playing. The name changes when the list replaces the input.
+///
+/// @param session the FFplay session
+/// @param buffer the buffer to copy the name into, may be NULL when buffer_size is 0
+/// @param buffer_size the size of buffer
+/// @return the length of the name, as snprintf() returns it, or a negative AVERROR code for an invalid session or one
+/// not yet started
+int ffplay_kit_session_get_current_input(
+  DartFFplaySessionHandle session,
+  Pointer<Char> buffer,
+  int buffer_size,
+) {
+  final result = GeneratedBindings.instance
+      ._ffplay_kit_session_get_current_input(
+        session as Pointer<Void>,
+        buffer,
+        buffer_size,
+      );
+  return result;
+}
+
 /// Seeks to the given position in the current FFplay session.
 ///
 /// @param seconds the position in seconds
@@ -2930,14 +3124,14 @@ void ffplay_kit_clear_android_surface() {
   return result;
 }
 
-/// Registers a global frame-ready callback for native desktop video output
-/// (Linux/Windows).
+/// Registers a global frame-ready callback for native non-WebAssembly video
+/// output (Apple, Linux, Windows, and Android).
 ///
 /// This function is a no-op on WebAssembly. WebAssembly callers must use
 /// ffplay_kit_get_frame_buffer_size() and ffplay_kit_copy_frame() instead.
 /// Must be called before ffplay_kit_session_execute() / ffplay_kit_execute().
-/// On Android this is also a no-op; video output is delivered to the
-/// ANativeWindow.
+/// On Android, the wrapper-owned frame bridge consumes the callback and posts
+/// frames to the ANativeWindow bound through the platform surface API.
 ///
 /// Dart FFI usage:
 /// ffplay_kit_register_frame_callback(Pointer.fromFunction(myCallback),
@@ -2957,9 +3151,10 @@ void ffplay_kit_register_frame_callback(
   return result;
 }
 
-/// Clears the global native-desktop frame callback.
+/// Clears the global native frame callback.
 /// Equivalent to ffplay_kit_register_frame_callback(NULL, NULL).
-/// On WebAssembly and Android this is a no-op.
+/// On WebAssembly registration is a no-op; on Android this also detaches the
+/// callback used by the wrapper-owned surface bridge.
 void ffplay_kit_unregister_frame_callback() {
   final result = GeneratedBindings.instance
       ._ffplay_kit_unregister_frame_callback();
@@ -5049,12 +5244,13 @@ typedef FFplayKitCompleteCallbackFunction =
 typedef DartFFplayKitCompleteCallbackFunction =
     void Function(DartFFplaySessionHandle session, Pointer<Void> user_data);
 
-/// Frame-ready callback type for native desktop video output.
+/// Frame-ready callback type for native non-WebAssembly video output.
 ///
 /// This callback is unsupported on WebAssembly. WebAssembly callers must use
 /// ffplay_kit_get_frame_buffer_size() and ffplay_kit_copy_frame() instead.
 ///
-/// Fired inside ffplay_step() on every rendered video frame.
+/// Fired after FFplay has composed the current video/background/subtitle frame
+/// into the software renderer and read the renderer back into packed RGBA.
 /// Pixel format: RGBA8888 — bytes [R][G][B][A] on little-endian, compatible
 /// with Flutter's FlutterDesktopPixelBuffer.
 /// The pixel buffer is valid only for the duration of the call — copy it
@@ -5066,8 +5262,9 @@ typedef DartFFplayKitCompleteCallbackFunction =
 /// deadlock. Perform only lightweight, non-blocking work (e.g. memcpy into a
 /// pre-allocated buffer and signal a separate rendering thread).
 ///
-/// Not used on Android; Android video output goes to the ANativeWindow set via
-/// ffplay_kit_set_android_surface_ptr().
+/// On Android, the wrapper-owned frame bridge consumes this same callback and
+/// posts the packed RGBA pixels to the bound ANativeWindow. The surface is the
+/// display target; the callback remains available to that bridge.
 ///
 /// @param userdata  opaque pointer registered with
 /// ffplay_kit_register_frame_callback()

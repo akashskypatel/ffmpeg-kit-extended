@@ -237,7 +237,9 @@ test("rejects the pre-built Web debug bundle", () => {
 
     assert.throws(
       () => resolveConfig({ appRoot: nested, platform }),
-      /The prebuilt Web debug bundle for FFmpegKit binary 0\.11\.2 is not browser-compatible\./
+      new RegExp(
+        `The prebuilt Web debug bundle for FFmpegKit binary ${BINARY_VERSION.replace(/\./g, "\\.")} is not browser-compatible\\.`,
+      ),
     );
   }
 });

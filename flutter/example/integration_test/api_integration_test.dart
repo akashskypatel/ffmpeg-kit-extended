@@ -2872,8 +2872,12 @@ void main() {
           capturer.statsCalled = true;
         });
 
-        const cmd =
-            "-hide_banner -loglevel info -f lavfi -i testsrc=duration=30:size=512x512:rate=30 -vcodec mpeg4 -y test_stats.mp4";
+        // Write into the suite's temp dir, which tearDownAll removes, not the
+        // working directory.
+        final statsOutput = '${tempDir.path}/test_stats_async_full.mp4'
+            .replaceAll(r'\', '/');
+        final cmd =
+            "-hide_banner -loglevel info -f lavfi -i testsrc=duration=30:size=512x512:rate=30 -vcodec mpeg4 -y $statsOutput";
         final session = ffmpeg.ffmpeg_kit_execute_async_full(
           toNative(cmd, arena),
           completeCallback.nativeFunction,

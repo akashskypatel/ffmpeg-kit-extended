@@ -292,6 +292,12 @@ external ffi.Pointer<ffi.Char> ffmpeg_kit_config_get_version();
 
 /// Ignores the given signal for FFmpegKit.
 ///
+/// Kept for compatibility; it has no effect. FFmpegKit never installs or
+/// changes process signal handlers, so every signal is already left to the
+/// host application. SIGPIPE from writes made by FFmpegKit is blocked on the
+/// threads that make them, so such writes fail with an error instead of
+/// raising the signal.
+///
 /// @param signal the signal to ignore
 @ffi.Native<ffi.Void Function(ffi.UnsignedInt)>(
   symbol: 'ffmpeg_kit_config_ignore_signal',
@@ -1358,6 +1364,22 @@ external void ffplay_kit_session_execute_async(
   int timeout,
 );
 
+/// Copies the name of the input the FFplay session is playing. The name changes when the list replaces the input.
+///
+/// @param session the FFplay session
+/// @param buffer the buffer to copy the name into, may be NULL when buffer_size is 0
+/// @param buffer_size the size of buffer
+/// @return the length of the name, as snprintf() returns it, or a negative AVERROR code for an invalid session or one
+/// not yet started
+@ffi.Native<
+  ffi.Int Function(FFplaySessionHandle, ffi.Pointer<ffi.Char>, ffi.Size)
+>()
+external int ffplay_kit_session_get_current_input(
+  FFplaySessionHandle session,
+  ffi.Pointer<ffi.Char> buffer,
+  int buffer_size,
+);
+
 /// Gets the duration of the FFplay session.
 ///
 /// @param session the FFplay session to get the duration of
@@ -1412,6 +1434,84 @@ external bool ffplay_kit_session_is_paused(FFplaySessionHandle session);
 /// @return true if the FFplay session is playing, false otherwise
 @ffi.Native<ffi.Bool Function(FFplaySessionHandle)>()
 external bool ffplay_kit_session_is_playing(FFplaySessionHandle session);
+
+/// Chooses the selected row of the list of the FFplay session: seeks to the chapter, plays the file or lists the
+/// directory.
+///
+/// @param session the FFplay session
+/// @return 0 when queued, or a negative AVERROR code
+@ffi.Native<ffi.Int Function(FFplaySessionHandle)>()
+external int ffplay_kit_session_list_choose(FFplaySessionHandle session);
+
+/// Hides the list of the FFplay session.
+///
+/// @param session the FFplay session
+/// @return 0 when queued, or a negative AVERROR code
+@ffi.Native<ffi.Int Function(FFplaySessionHandle)>()
+external int ffplay_kit_session_list_hide(FFplaySessionHandle session);
+
+/// Returns whether the list of the FFplay session is visible.
+///
+/// @param session the FFplay session
+/// @return 1 if visible, 0 if not, or a negative AVERROR code for an invalid session
+@ffi.Native<ffi.Int Function(FFplaySessionHandle)>()
+external int ffplay_kit_session_list_is_visible(FFplaySessionHandle session);
+
+/// Moves the selection of the list of the FFplay session.
+///
+/// @param session the FFplay session
+/// @param delta the number of rows to move, negative upwards
+/// @return 0 when queued, or a negative AVERROR code
+@ffi.Native<ffi.Int Function(FFplaySessionHandle, ffi.Int)>()
+external int ffplay_kit_session_list_move(
+  FFplaySessionHandle session,
+  int delta,
+);
+
+/// Appends text to the search of the list of the FFplay session. The list must be shown and pinned.
+///
+/// @param session the FFplay session
+/// @param text the text, not NULL
+/// @return 0 when queued, or a negative AVERROR code
+@ffi.Native<ffi.Int Function(FFplaySessionHandle, ffi.Pointer<ffi.Char>)>()
+external int ffplay_kit_session_list_search(
+  FFplaySessionHandle session,
+  ffi.Pointer<ffi.Char> text,
+);
+
+/// Shows the chapters of the media in the FFplay session, with the chapter playing selected.
+/// Does nothing when the media has no chapters.
+///
+/// @param session the FFplay session
+/// @return 0 when queued, or a negative AVERROR code: AVERROR(EINVAL) for an invalid session or one not yet started,
+/// AVERROR(ENOSYS) when the build has no libass, AVERROR(EAGAIN) when too many list commands are pending.
+/// The same applies to the other ffplay_kit_session_list_* functions.
+@ffi.Native<ffi.Int Function(FFplaySessionHandle)>()
+external int ffplay_kit_session_list_show_chapters(FFplaySessionHandle session);
+
+/// Shows the files of a directory in the FFplay session.
+///
+/// @param session the FFplay session
+/// @param dir a local directory or URL, or NULL for the directory of the media
+/// @return 0 when queued, or a negative AVERROR code
+@ffi.Native<ffi.Int Function(FFplaySessionHandle, ffi.Pointer<ffi.Char>)>()
+external int ffplay_kit_session_list_show_files(
+  FFplaySessionHandle session,
+  ffi.Pointer<ffi.Char> dir,
+);
+
+/// Handles a tap on the list of the FFplay session. A tap on a row chooses it.
+///
+/// @param session the FFplay session
+/// @param x the x coordinate in pixels of the rendered frame
+/// @param y the y coordinate in pixels of the rendered frame
+/// @return 0 when queued, or a negative AVERROR code
+@ffi.Native<ffi.Int Function(FFplaySessionHandle, ffi.Int, ffi.Int)>()
+external int ffplay_kit_session_list_tap(
+  FFplaySessionHandle session,
+  int x,
+  int y,
+);
 
 /// Pauses the FFplay session.
 ///

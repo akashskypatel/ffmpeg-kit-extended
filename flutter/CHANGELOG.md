@@ -1,5 +1,20 @@
 # FFmpegKit Extended Flutter Plugin CHANGELOG
 
+## Version 1.1.0
+
+- Build against FFmpeg 9.1.
+- Add the FFplay chapter and file list API to `FFplaySession`: `showChapters()`, `showFiles()`, `hideList()`, `moveList()`, `chooseListItem()`, `searchList()`, `tapList()`, `isListVisible()`, and `getCurrentInput()`. A failed list command throws `FFplayListException`; `AVERROR(ENOSYS)` means the list cannot be shown: the bundle has no libass, or the session was started with `-nodisp`. On Windows, `showFiles()` lists local directories.
+- The native library no longer installs or changes process signal handlers (`SIGINT`, `SIGTERM`, `SIGPIPE` and the Windows console control handler), so the app's own signal handling is no longer replaced. A write to a closed pipe made by FFmpeg now fails the session with an error instead of raising `SIGPIPE` in the app. `FFmpegKitConfig.ignoreSignal()` has no effect.
+- The native library no longer reads an overwrite prompt from the app's stdin and no longer resets the `SIGINT` handler for it.
+- An internal assertion failure in FFmpeg tool code now fails the session instead of aborting or crashing the app, including on worker threads.
+- `FFplaySession.stop()` called right after `executeAsync()`, before playback starts, now stops the session instead of being ignored.
+- Asynchronous sessions no longer occasionally deliver their completion callback about 5 s late.
+- FFplay applies `-af` audio filters, and a stop request is no longer lost while the list replaces the input.
+- Linux video, hardware and full bundles no longer select the Rockchip MPP encoders (`h264_rkmpp`, `hevc_rkmpp`) by default, which made H.264 and HEVC encoding fail on x86_64.
+- FFmpeg no longer reports success when an output file exists and neither `-y` nor `-n` is passed. The command now fails with `AVERROR(EEXIST)`.
+- ffprobe omits `level` when the value is unknown (it previously reported `-99`). Side data now includes `components` arrays.
+- `-thread_queue_size` is now an output-only option.
+
 ## Version 1.0.3
 
 - Fix Windows Native ABI pthread_join always returning ESRCH

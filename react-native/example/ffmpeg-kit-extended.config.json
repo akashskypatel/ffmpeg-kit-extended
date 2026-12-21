@@ -1,5 +1,6 @@
 {
   "type": "base",
   "gpl": false,
-  "small": true
+  "small": true,
+  "windows": "//wsl.localhost/ManyLinux/home/vscode/ffmpeg-kit-builders/prebuilt/windows-x86_64/releases/bundle-full-windows-x86_64-shared-gpl.zip"
 }

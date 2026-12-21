@@ -14,6 +14,7 @@ analyzer:
     - macos/**
     - linux/**
     - lib/src/generated/**
+    - test/fixtures/custom_web_workspace/**
 
 linter:
   rules:

@@ -18,11 +18,9 @@ required. HTTPS pages require HTTPS media and the media server's CORS grant.
 RTMP, RTSP, raw sockets and DRM are unsupported. Codec support follows the
 selected bundle; do not assume all HLS codecs or encryption modes work.
 
-For the complete local interactive test sequence, see
-[`flutter/TEST.md`](../TEST.md) and
-[`interactive-tests/marionette.md`](interactive-tests/marionette.md). Those
-guides use the configured local ABI/runtime and do not substitute hosted or
-historical artifacts.
+The complete local interactive test sequence is maintained locally by the
+maintainers. It uses the configured local ABI/runtime and does not substitute
+hosted or historical artifacts.
 
 ### Prerequisites
 

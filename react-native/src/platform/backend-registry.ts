@@ -124,6 +124,15 @@ export interface FFmpegKitBackend {
   ffplayIsPaused(sessionId: number): boolean;
   ffplaySetVolume(sessionId: number, volume: number): ActionCompletion;
   ffplayGetVolume(sessionId: number): number;
+  ffplayShowChapters(sessionId: number): ActionCompletion;
+  ffplayShowFiles(sessionId: number, directory: string): ActionCompletion;
+  ffplayHideList(sessionId: number): ActionCompletion;
+  ffplayMoveList(sessionId: number, delta: number): ActionCompletion;
+  ffplayChooseListItem(sessionId: number): ActionCompletion;
+  ffplaySearchList(sessionId: number, text: string): ActionCompletion;
+  ffplayTapList(sessionId: number, x: number, y: number): ActionCompletion;
+  ffplayIsListVisible(sessionId: number): boolean;
+  ffplayGetCurrentInput(sessionId: number): string;
   ffplayHasVideoStream(path: string): boolean;
   getFrameBufferSize(): number;
   copyFrame(destination: number, destinationSize: number): FFplayFrameCopyResult;

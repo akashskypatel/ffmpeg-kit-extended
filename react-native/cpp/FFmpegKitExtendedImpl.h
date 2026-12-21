@@ -77,6 +77,15 @@ class FFmpegKitExtendedImpl
   bool ffplayIsPaused(jsi::Runtime &rt, double sessionId);
   Completion ffplaySetVolume(jsi::Runtime &rt, double sessionId, double volume);
   double ffplayGetVolume(jsi::Runtime &rt, double sessionId);
+  Completion ffplayShowChapters(jsi::Runtime &rt, double sessionId);
+  Completion ffplayShowFiles(jsi::Runtime &rt, double sessionId, std::string directory);
+  Completion ffplayHideList(jsi::Runtime &rt, double sessionId);
+  Completion ffplayMoveList(jsi::Runtime &rt, double sessionId, std::int32_t delta);
+  Completion ffplayChooseListItem(jsi::Runtime &rt, double sessionId);
+  Completion ffplaySearchList(jsi::Runtime &rt, double sessionId, std::string text);
+  Completion ffplayTapList(jsi::Runtime &rt, double sessionId, std::int32_t x, std::int32_t y);
+  bool ffplayIsListVisible(jsi::Runtime &rt, double sessionId);
+  std::string ffplayGetCurrentInput(jsi::Runtime &rt, double sessionId);
   bool ffplayHasVideoStream(jsi::Runtime &rt, std::string path);
 
   Completion enableRedirection(jsi::Runtime &rt);

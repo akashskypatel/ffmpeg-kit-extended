@@ -127,6 +127,18 @@ remains retryable.
 
 ***
 
+### chooseListItem()
+
+> **chooseListItem**(): `Promise`\<`void`\>
+
+Chooses the selected row: seeks to a chapter, plays a file or lists a directory.
+
+#### Returns
+
+`Promise`\<`void`\>
+
+***
+
 ### clearDebugLog()
 
 > **clearDebugLog**(): `Promise`\<`void`\>
@@ -225,6 +237,18 @@ Returns when the native session was created.
 #### Inherited from
 
 [`Session`](Session.md).[`getCreateTime`](Session.md#getcreatetime)
+
+***
+
+### getCurrentInput()
+
+> **getCurrentInput**(): `string` \| `null`
+
+The name of the input being played, or `null` when the session has not started.
+
+#### Returns
+
+`string` \| `null`
 
 ***
 
@@ -480,6 +504,18 @@ Returns normalized volume, using the last set value if native state is unavailab
 
 ***
 
+### hideList()
+
+> **hideList**(): `Promise`\<`void`\>
+
+Hides the list.
+
+#### Returns
+
+`Promise`\<`void`\>
+
+***
+
 ### isDebugLogEnabled()
 
 > **isDebugLogEnabled**(): `boolean`
@@ -544,6 +580,18 @@ Type guard for FFprobe command sessions.
 
 ***
 
+### isListVisible()
+
+> **isListVisible**(): `boolean`
+
+Whether the list is currently visible.
+
+#### Returns
+
+`boolean`
+
+***
+
 ### isMediaInformationSession()
 
 > **isMediaInformationSession**(): `this is MediaInformationSession`
@@ -581,6 +629,24 @@ Whether native playback is currently active.
 #### Returns
 
 `boolean`
+
+***
+
+### moveList()
+
+> **moveList**(`delta`): `Promise`\<`void`\>
+
+Moves the list selection by `delta` rows; negative values move upwards.
+
+#### Parameters
+
+##### delta
+
+`number`
+
+#### Returns
+
+`Promise`\<`void`\>
 
 ***
 
@@ -625,6 +691,24 @@ Removes the stored log callback.
 > **resume**(): `Promise`\<`void`\>
 
 Resumes a paused session.
+
+#### Returns
+
+`Promise`\<`void`\>
+
+***
+
+### searchList()
+
+> **searchList**(`text`): `Promise`\<`void`\>
+
+Appends `text` to the list search. The list must be shown and pinned.
+
+#### Parameters
+
+##### text
+
+`string`
 
 #### Returns
 
@@ -740,6 +824,36 @@ Sets volume; values are clamped to the inclusive `0..1` range.
 
 ***
 
+### showChapters()
+
+> **showChapters**(): `Promise`\<`void`\>
+
+Shows the chapter list with the playing chapter selected; no-op without chapters.
+
+#### Returns
+
+`Promise`\<`void`\>
+
+***
+
+### showFiles()
+
+> **showFiles**(`directory?`): `Promise`\<`void`\>
+
+Shows the files of `directory`, or of the media directory when omitted.
+
+#### Parameters
+
+##### directory?
+
+`string`
+
+#### Returns
+
+`Promise`\<`void`\>
+
+***
+
 ### start()
 
 > **start**(): `Promise`\<`void`\>
@@ -757,6 +871,28 @@ Starts native playback for this session.
 > **stop**(): `Promise`\<`void`\>
 
 Stops playback and drives the session toward completion.
+
+#### Returns
+
+`Promise`\<`void`\>
+
+***
+
+### tapList()
+
+> **tapList**(`x`, `y`): `Promise`\<`void`\>
+
+Handles a tap at (`x`, `y`) in pixels of the rendered video frame. A tap on a row chooses it.
+
+#### Parameters
+
+##### x
+
+`number`
+
+##### y
+
+`number`
 
 #### Returns
 

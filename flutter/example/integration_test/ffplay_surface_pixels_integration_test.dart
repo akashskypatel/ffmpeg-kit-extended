@@ -209,6 +209,112 @@ void main() async {
       await tester.pump();
     }
   }, timeout: const Timeout(Duration(seconds: 40)));
+
+  testWidgets('FFplay list shows files, chooses a media file and hides', (
+    tester,
+  ) async {
+    final listDirectory = Directory(path.join(outputDirectory.path, 'list'))
+      ..createSync();
+    const mediaNames = ['list-a.mp4', 'list-b.mp4'];
+    for (final name in mediaNames) {
+      final generated = FFmpegKit.execute(
+        '-hide_banner -loglevel error -f lavfi '
+        '-i "color=c=gray:size=64x64:rate=10:duration=1" '
+        '-c:v mpeg2video -y "${path.join(listDirectory.path, name)}"',
+      );
+      expect(
+        ReturnCode.isSuccess(generated.getReturnCode()),
+        isTrue,
+        reason: 'Could not generate $name',
+      );
+    }
+
+    final surface = await FFplaySurface.create(
+      width: _frameWidth,
+      height: _frameHeight,
+    );
+    expect(
+      surface,
+      isNotNull,
+      reason: 'Native FFplay surface could not be created',
+    );
+
+    FFplaySession? session;
+    try {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: Center(
+              child: SizedBox(
+                width: 320,
+                height: 320,
+                child: FFplayView(
+                  surface: surface!,
+                  aspectRatio: 1,
+                  videoWidth: _frameWidth,
+                  videoHeight: _frameHeight,
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pump();
+
+      final active = await FFplayKit.executeAsync(
+        '-hide_banner -loglevel error -i "$videoPath"',
+      );
+      session = active;
+      await active.videoSizeStream
+          .firstWhere(
+            (value) => value.$1 == _frameWidth && value.$2 == _frameHeight,
+          )
+          .timeout(const Duration(seconds: 10));
+      final initialInput = active.getCurrentInput();
+      expect(initialInput, isNotNull);
+
+      try {
+        active.showFiles(listDirectory.path);
+      } on FFplayListException catch (error) {
+        // Bundles built without libass cannot draw the list; the native call
+        // reports AVERROR(ENOSYS), whose value differs per platform.
+        expect(active.isListVisible(), isFalse);
+        markTestSkipped(
+          'This bundle has no libass, so the FFplay list is unavailable '
+          '(${error.operation} returned ${error.code}).',
+        );
+        return;
+      }
+      await _waitUntil(
+        active.isListVisible,
+        reason: 'File list did not become visible after showFiles',
+      );
+
+      active.moveList(1);
+      active.chooseListItem();
+      await _waitUntil(
+        () => active.getCurrentInput() != initialInput,
+        reason: 'Choosing a list item did not change the current input',
+      );
+      final chosen = path.basename(active.getCurrentInput()!);
+      expect(mediaNames, contains(chosen));
+
+      active.hideList();
+      await _waitUntil(
+        () => !active.isListVisible(),
+        reason: 'File list did not hide after hideList',
+      );
+    } finally {
+      try {
+        session?.stop();
+      } catch (_) {
+        // The session may already have reached its terminal state.
+      }
+      await _waitForSessionToStop(session);
+      await surface!.release();
+      await tester.pump();
+    }
+  }, timeout: const Timeout(Duration(seconds: 60)));
 }
 
 Future<void> _waitForSessionToStop(FFplaySession? session) async {
@@ -220,6 +326,17 @@ Future<void> _waitForSessionToStop(FFplaySession? session) async {
     }
     await Future<void>.delayed(const Duration(milliseconds: 100));
   }
+}
+
+Future<void> _waitUntil(
+  bool Function() condition, {
+  required String reason,
+}) async {
+  for (var attempt = 0; attempt < 100; attempt++) {
+    if (condition()) return;
+    await Future<void>.delayed(const Duration(milliseconds: 100));
+  }
+  fail(reason);
 }
 
 String _expectSurfacePixels({
